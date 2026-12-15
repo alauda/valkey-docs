@@ -34,8 +34,8 @@ For the initial 2.0.0 documentation, the inspected operator baseline is
 `origin/master` commit `20b3b6758fe6f5431e0e183e841d606b935c0853` from
 2026-08-11, together with the product-naming commits up to
 `0135484d90d7bff19bd56fe5d08ed4657fc26df7`, which rename the display title to
-Alauda Cache Service E2 and change no code. Both are ancestors of the shipped
-`valkey-operator` tag `v2.0.0`. The server-image baseline pinned by the `v2.0.0`
+Alauda Cache Service E2, the product name at that release, and change no code.
+Both are ancestors of the shipped `valkey-operator` tag `v2.0.0`. The server-image baseline pinned by the `v2.0.0`
 Operator image tags is `cf797832`, which is `7cb5874adf2c867dc2fc423435e33edc82226caa`
 plus one Alpine base-image bump and no server change; it builds Valkey 7.2.14,
 8.1.9, and 9.1.1. The release candidate pinned in the `artifacts` registry,
@@ -50,7 +50,7 @@ repositories:
 - release date 2026-09-08;
 - a two-year lifecycle: end of full support 2027-09-30, end of maintenance
   2028-09-30. Lifecycle dates are the release date plus one and two years,
-  rounded to the end of that month, following the Alauda Cache Service E1
+  rounded to the end of that month, following the Alauda Data Services Cache E1
   convention;
 - supported platform versions Alauda Container Platform v4.2, v4.3, v4.4, and
   v4.5. The product owner added v4.5 on 2026-11-24 after a compatibility test of

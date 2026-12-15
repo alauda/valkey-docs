@@ -19,8 +19,9 @@ base-image bump and no server change; it still builds 7.2.14, 8.1.9, and 9.1.1.
 
 ## Product contract
 
-- The product name is Alauda Cache Service E2, renamed from Alauda Build of
-  Valkey: `.artifact/metadata.yaml` `displayName` and the OLM
+- The product name is Alauda Data Services Cache E2, which the ACP component
+  compliance rules assign. Version 2.0.0 shipped as Alauda Cache Service E2,
+  renamed from Alauda Build of Valkey: `.artifact/metadata.yaml` `displayName` and the OLM
   ClusterServiceVersion base, commits `ebb4cbaf` through `0135484d`. Those
   commits carried the upstream notice "Valkey and the Valkey logo are
   trademarks of LF Projects, LLC." Commit `8702ca3`, merged to `release-2.0` as
@@ -118,7 +119,7 @@ base-image bump and no server change; it still builds 7.2.14, 8.1.9, and 9.1.1.
   backup/restore controller, cross-cluster replication or failover implementation,
   disaster-recovery API, integrated large-key inspection, parameter-template API,
   or Web Console. Do not migrate those Redis guides.
-- Migration from Alauda Cache Service E1 is not an Operator capability, and the
+- Migration from Alauda Data Services Cache E1 is not an Operator capability, and the
   migration boundary is set by the on-disk serialization format rather than by the
   Operator. The
   Operator supplies no import controller, no restore workflow, and no external
@@ -144,7 +145,7 @@ base-image bump and no server change; it still builds 7.2.14, 8.1.9, and 9.1.1.
   with `ERR Bad data format`; `ERR Unsupported foreign data type: 22` appears only
   for a crafted type 22, which 8.4 does not write. Redis server 7.2 and 6.0 refuse
   a format 12 payload too, so no staging instance converts one.
-- Redis server 8.4 is not on every Alauda Cache Service E1 line. `redis-operator`
+- Redis server 8.4 is not on every Alauda Data Services Cache E1 line. `redis-operator`
   tags `v5.0.0` through `v5.0.3` carry `redis-v84` in `values.yaml`; `v5.1.0` and
   later do not, and `api/middleware/v1/redis_types.go:64-71` keeps the version
   API-accepted while shipping no image. The current support matrix in `redis-docs`

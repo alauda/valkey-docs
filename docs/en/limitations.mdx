@@ -8,7 +8,7 @@ title: Current Limitations
 
 # Current Limitations
 
-The following boundaries apply to Alauda Cache Service E2 version 2.0.0.
+The following boundaries apply to Alauda Data Services Cache E2 version 2.0.0.
 
 ## Management interface
 
@@ -45,13 +45,13 @@ Replication-based import and file-level import are both unavailable, because
 `replicaof`, `slaveof`, `dir`, and `dbfilename` are forbidden configuration keys
 and the data volume is operator-owned.
 
-Moving an existing Alauda Cache Service E1 instance onto this product is
+Moving an existing Alauda Data Services Cache E1 instance onto this product is
 therefore a client-driven key copy that you run yourself, not a product feature.
 The serialization format also sets a hard boundary: every supported Valkey line
 refuses a snapshot (RDB) format version from 12 through 79, so an instance whose
 server writes one of those formats cannot be copied. See [Migrate from Alauda
-Cache Service E1](./how_to/50-migrate-from-redis.mdx) for which server lines that
-affects, the full matrix, and the procedure.
+Data Services Cache E1](./how_to/50-migrate-from-redis.mdx) for which server
+lines that affects, the full matrix, and the procedure.
 
 ## Fixed NodePort assignment
 
