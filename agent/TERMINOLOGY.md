@@ -60,8 +60,9 @@ they carry no symbol and are never renamed.
 
 ## Former product names
 
-Earlier releases still show the former names, so two published places state them
-for recognition: the rename paragraph in `docs/en/release_notes.mdx`, and the
+Earlier releases still show the former names, so three published places state
+them for recognition: the rename paragraph in `docs/en/release_notes.mdx`, the
+version 2.0.0 note at the top of `docs/en/installation.mdx`, and the
 `Names on this page` section of `docs/en/how_to/50-migrate-from-redis.mdx`. Use
 the current names everywhere else.
 
