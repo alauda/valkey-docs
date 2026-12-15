@@ -9,8 +9,8 @@ i18n:
 
 | Canonical name | API literal or abbreviation | Usage |
 | --- | --- | --- |
-| Alauda Data Services Cache E2 | — | Product name. Renamed from “Alauda Build of Valkey”, then from “Alauda Cache Service E2”; do not use the former names in new text. |
-| Alauda Data Services Cache E1 | — | The sibling product, renamed from “Alauda Cache Service E1”; do not use the former name in new text. It is built on Redis® OSS, the releases up to and including Redis server 7.2, and the source of the migration guide. Write “built on Redis® OSS”, not “Redis® technology”. Write the full name wherever text means that product, its instances, its Operator, its API, or its packages. Do not write “the Redis product” or “a Redis deployment”. |
+| Alauda Data Services Cache E2 | — | Product name. Renamed from “Alauda Build of Valkey”, then from “Alauda Cache Service E2”. Do not use the former names in new text; see [Former product names](#former-product-names). |
+| Alauda Data Services Cache E1 | — | The sibling product built on Redis® OSS, the releases up to and including Redis server 7.2, and the source of the migration guide. Renamed from “Alauda Cache Service for Redis OSS”, shown in some releases as “Alauda Cache Service E1”. Do not use the former names in new text; see [Former product names](#former-product-names). Write “built on Redis® OSS”, not “Redis® technology”. Write the full name wherever text means that product, its instances, its Operator, its API, or its packages. Do not write “the Redis product” or “a Redis deployment”. |
 | Redis server | `Redis`, `redis_exporter`, `RDB_TYPE_*` | The upstream server software, named only to identify it by version, as in “Redis server 7.2”. Always an adjective with a generic noun; never a noun, verb, or possessive. Code spans are technical identifiers: they carry no symbol and are never renamed. |
 | Valkey Operator | — | Kubernetes operator delivered with the product. |
 | Valkey | `Valkey`, `vk` | High-level namespaced custom resource. |
@@ -57,6 +57,13 @@ field. Use the mark as an adjective with a generic noun, for example “Valkey®
 server 7.2” and “built on Valkey® technology”. Code spans naming the API kind
 `Valkey`, the CRD group, image paths, and field names are technical identifiers:
 they carry no symbol and are never renamed.
+
+## Former product names
+
+Earlier releases still show the former names, so two published places state them
+for recognition: the rename paragraph in `docs/en/release_notes.mdx`, and the
+`Names on this page` section of `docs/en/how_to/50-migrate-from-redis.mdx`. Use
+the current names everywhere else.
 
 ## Redis trademark notice and symbol
 
