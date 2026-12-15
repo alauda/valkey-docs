@@ -10,13 +10,13 @@ title: Lifecycle Policy
 
 ## Version lifecycle timeline
 
-Below is the lifecycle schedule for released versions of Alauda Cache Service E2:
+Below is the lifecycle schedule for released versions of Alauda Data Services Cache E2:
 
 | Version | Release Date | End of Full Support | End of Maintenance |
 |:--------|:-------------|:--------------------|:-------------------|
 | v2.0.x  | 2026-09-08   | 2027-09-30          | 2028-09-30         |
 
-Alauda Cache Service E2 2.0.x runs on Alauda Container Platform v4.2, v4.3,
+Alauda Data Services Cache E2 2.0.x runs on Alauda Container Platform v4.2, v4.3,
 v4.4, and v4.5, and packages the Valkey 7.2, 8.1, and 9.1 server lines. The
 [compatibility and support matrix](./release_notes.mdx#compatibility-and-support-matrix)
 is the single source for that pairing.
@@ -27,7 +27,7 @@ dimensions.
 
 ## Release policy
 
-* A new patch version of Alauda Cache Service E2 is released as needed to address
+* A new patch version of Alauda Data Services Cache E2 is released as needed to address
   bugs and security vulnerabilities. Patch releases do not introduce new features.
 * Minor and major version releases are driven by significant updates to the
   underlying Valkey server, the implementation of new features, or emerging
@@ -62,7 +62,7 @@ During a version's supported lifecycle, Alauda provides the following services:
 
 | Version | What it controls | How to inspect it |
 | --- | --- | --- |
-| Product version | Installed Alauda Cache Service E2 package and Operator | Inspect the installed package metadata and Operator image. |
+| Product version | Installed Alauda Data Services Cache E2 package and Operator | Inspect the installed package metadata and Operator image. |
 | API version | Kubernetes resource schema | `kubectl api-resources --api-group=rds.valkey.buf.red` |
 | Server line | Valkey process created for an instance | Read `spec.version`, inspect every data Pod image, and run `INFO server` on every data Pod. `status.lastVersion` alone is not runtime proof. |
 | Container image | Exact delivered server or Operator build | Inspect the relevant Deployment or Pod specification. |
@@ -73,7 +73,7 @@ procedure.
 
 ## Supported-version rule
 
-Alauda Cache Service E2 2.0.x supports the Valkey 7.2, 8.1, and 9.1 server
+Alauda Data Services Cache E2 2.0.x supports the Valkey 7.2, 8.1, and 9.1 server
 lines. The 2.0.0 image source builds patch versions 7.2.14, 8.1.9, and 9.1.1.
 Exact patch versions and digests still must be read from the delivered images.
 
