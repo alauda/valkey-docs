@@ -2,31 +2,33 @@
 weight: 50
 i18n:
   title:
-    zh: 从 Alauda Cache Service E1 迁移
+    zh: 从 Alauda Data Services Cache E1 迁移
   additionalPrompts: |
-    Keep the product names Alauda Cache Service E1 and Alauda Cache Service E2 in
-    English.
+    Keep the product names Alauda Data Services Cache E1 and Alauda Data Services
+    Cache E2 in English.
     The two paragraphs under the "## Trademarks" heading are a required legal
     notice. Reproduce them in English, verbatim and in the same order, exactly as
     they appear in the source. Do not translate, reword, shorten, or drop them.
-title: Migrate from Alauda Cache Service E1
+title: Migrate from Alauda Data Services Cache E1
 ---
 
-# Migrate from Alauda Cache Service E1
+# Migrate from Alauda Data Services Cache E1
 
-This guide moves an existing Alauda Cache Service E1 instance onto Alauda Cache
-Service E2. It covers the two redundant architectures:
+This guide moves an existing Alauda Data Services Cache E1 instance onto Alauda
+Data Services Cache E2. It covers the two redundant architectures:
 
 - a Sentinel instance onto a `Valkey` instance with `spec.arch: failover`;
 - a Cluster instance onto a `Valkey` instance with `spec.arch: cluster`.
 
 ## Names on this page \{#product-names}
 
-Alauda Cache Service E1 is the product on Alauda Container Platform built on
-Redis® OSS, the releases up to and including Redis server 7.2. Alauda Cache
-Service E2 is built on Valkey® technology. This page uses the product name
-wherever it means that product: its instances, Operator, API, Services, and
-packaged images. It uses the Redis name only to
+Alauda Data Services Cache E1 is the product on Alauda Container Platform built
+on Redis® OSS, the releases up to and including Redis server 7.2. Alauda Data
+Services Cache E2 is built on Valkey® technology. Earlier releases show Alauda
+Data Services Cache E1 as Alauda Cache Service for Redis OSS or Alauda Cache
+Service E1, and Alauda Data Services Cache E2 as Alauda Cache Service E2. This
+page uses the product name wherever it means that product: its instances,
+Operator, API, Services, and packaged images. It uses the Redis name only to
 identify the server software itself by version, as in Redis server 7.2, and the
 Redis Database (RDB) format.
 
@@ -37,12 +39,12 @@ trademark notices are at the [end of this page](#trademarks).
 
 ## Scope \{#scope}
 
-Source lines in scope are Redis server 6.0 and 7.2, the lines Alauda Cache
-Service E1 delivers. Redis server 8.4 appears on this page only as a blocked
-case: the v5.0 packages included it, and it is removed from later versions.
-Target lines are the Valkey 7.2, 8.1, and 9.1 lines this product supports.
-Standalone instances are out of scope here; they map to `spec.arch: replica` and
-follow the same data steps.
+Source lines in scope are Redis server 6.0 and 7.2, the lines Alauda Data
+Services Cache E1 delivers. Redis server 8.4 appears on this page only as a
+blocked case: the v5.0 packages included it, and it is removed from later
+versions. Target lines are the Valkey 7.2, 8.1, and 9.1 lines this product
+supports. Standalone instances are out of scope here; they map to
+`spec.arch: replica` and follow the same data steps.
 
 Read [Confirm the serialization format](#serialization-format) before planning
 anything else. A Redis server 8.4 source cannot reach any target line: three of
@@ -92,9 +94,9 @@ application writes no such payload and is not subject to this check.
 | Valkey 8.1 | 8.1.9 | 11 |
 | Valkey 9.1 | 9.1.1 | 80 |
 
-Each build is the version string a delivered Alauda Cache Service E1 or E2 image
-reports, not an upstream release tag. The format version did not change across
-the patch builds inspected for these lines.
+Each build is the version string a delivered Alauda Data Services Cache E1 or E2
+image reports, not an upstream release tag. The format version did not change
+across the patch builds inspected for these lines.
 
 Valkey 9.0 moved to high format numbers deliberately, and both Valkey 8.1 and
 9.1 reserve versions **12 through 79** as a *foreign* range that they refuse.
@@ -172,10 +174,10 @@ re-create the data through your application. A staging instance does not help.
 Redis server 7.2 and 6.0 refuse a format 12 payload exactly as Valkey does, so
 `MIGRATE` and `RESTORE` cannot bring the data down to format 11.
 
-Only the Alauda Cache Service E1 v5.0 packages include a Redis server 8.4 image;
-it is removed from later versions. Their API still accepts the version, but their
-bundles ship no 8.4 server image, so on those versions an 8.4 instance exists only
-where an image was supplied out of band.
+Only the Alauda Data Services Cache E1 v5.0 packages include a Redis server 8.4
+image; it is removed from later versions. Their API still accepts the version,
+but their bundles ship no 8.4 server image, so on those versions an 8.4 instance
+exists only where an image was supplied out of band.
 
 ### Choosing the target version \{#target-version}
 
@@ -218,9 +220,9 @@ content that has no counterpart on the target before you schedule the window.
   a module — including the JSON, time-series, probabilistic, and search types
   that the newer Redis server lines bundle — has no target representation.
   Migration of module data is not supported.
-- **Active-active replication data.** The Alauda Cache Service E1 active-active
-  capability has no counterpart in this product. Instances that hold
-  conflict-free replicated data types cannot be migrated by key copy.
+- **Active-active replication data.** The Alauda Data Services Cache E1
+  active-active capability has no counterpart in this product. Instances that
+  hold conflict-free replicated data types cannot be migrated by key copy.
 - **Hash field expiration.** Present from Redis server 7.4 and from Valkey 9.0,
   with incompatible encodings. Combined with the matrix above, a source that uses
   it is only migratable by re-creating the keys and their per-field expirations
@@ -278,7 +280,7 @@ The two products have separate APIs. `Redis` in `middleware.alauda.io` becomes
 `Valkey` in `rds.valkey.buf.red`, and several fields move or change name rather
 than disappearing.
 
-| Alauda Cache Service E1 (`Redis.spec`) | Alauda Cache Service E2 (`Valkey.spec`) | Note |
+| Alauda Data Services Cache E1 (`Redis.spec`) | Alauda Data Services Cache E2 (`Valkey.spec`) | Note |
 | --- | --- | --- |
 | `version` | `version` | `7.2` is valid on both APIs but selects a different server on each. A migration is always a server change. |
 | `arch: sentinel` | `arch: failover` | Rename only; both are primary-replica monitored by Sentinel. |
@@ -666,7 +668,7 @@ Two practical notes:
 Generated resource names differ between the two products, so client
 configuration does not carry across unchanged.
 
-| Endpoint | Alauda Cache Service E1 | Alauda Cache Service E2 |
+| Endpoint | Alauda Data Services Cache E1 | Alauda Data Services Cache E2 |
 | --- | --- | --- |
 | Read-write Service (Sentinel / Failover) | `rfr-<name>-read-write` | `rfr-<name>-readwrite` |
 | Read-only Service (Sentinel / Failover) | `rfr-<name>-read-only` | `rfr-<name>-readonly` |
@@ -691,7 +693,7 @@ Two further client-visible differences:
 
 - Clients must use a Cluster-aware connection (`valkey-cli -c`, or a client
   library that follows `MOVED` and `ASK`) against a Cluster instance, exactly as
-  they do against a Cluster instance of Alauda Cache Service E1.
+  they do against a Cluster instance of Alauda Data Services Cache E1.
 - If the target has `access.enableTLS` set, Valkey requires a trusted client
   certificate by default, because the generated server arguments do not disable
   TLS client authentication. Clients need the certificate authority (CA) plus a

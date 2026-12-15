@@ -1,7 +1,7 @@
-# Alauda Cache Service E2 documentation
+# Alauda Data Services Cache E2 documentation
 
-This repository contains the CLI-focused product documentation for Alauda Cache
-Service E2, the Valkey-based cache service. The site uses the same Doom
+This repository contains the CLI-focused product documentation for Alauda
+Data Services Cache E2, the Valkey-based cache service. The site uses the same Doom
 documentation toolchain as `redis-docs`.
 
 ## Local development
