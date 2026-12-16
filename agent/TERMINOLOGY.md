@@ -9,7 +9,7 @@ i18n:
 
 | Canonical name | API literal or abbreviation | Usage |
 | --- | --- | --- |
-| Alauda Cache Service E2 | — | Product name. Renamed from “Alauda Build of Valkey”; do not use the former name in new text. |
+| Alauda Data Services Cache E2 | — | Product name. Renamed from “Alauda Build of Valkey”, then from “Alauda Cache Service E2”; do not use the former names in new text. Two published places state the latter, because version 2.0.0 still shows it: the rename paragraph in `docs/en/release_notes.mdx` and the note at the top of `docs/en/installation.mdx`. |
 | Valkey Operator | — | Kubernetes operator delivered with the product. |
 | Valkey | `Valkey`, `vk` | High-level namespaced custom resource. |
 | Cluster architecture | `spec.arch: cluster` | Sharded deployment using 16,384 hash slots. |

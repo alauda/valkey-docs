@@ -19,8 +19,9 @@ base-image bump and no server change; it still builds 7.2.14, 8.1.9, and 9.1.1.
 
 ## Product contract
 
-- The product name is Alauda Cache Service E2, renamed from Alauda Build of
-  Valkey: `.artifact/metadata.yaml` `displayName` and the OLM
+- The product name is Alauda Data Services Cache E2, which the ACP component
+  compliance rules assign. Version 2.0.0 shipped as Alauda Cache Service E2,
+  renamed from Alauda Build of Valkey: `.artifact/metadata.yaml` `displayName` and the OLM
   ClusterServiceVersion base, commits `ebb4cbaf` through `0135484d`. Those
   commits carried the upstream notice "Valkey and the Valkey logo are
   trademarks of LF Projects, LLC." Commit `8702ca3`, merged to `release-2.0` as

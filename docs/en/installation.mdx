@@ -8,20 +8,23 @@ title: Install
 
 # Install
 
-Install the Alauda Cache Service E2 version 2.0.0 product package with the
+Install the Alauda Data Services Cache E2 version 2.0.0 product package with the
 CLI-based installation workflow provided for your Alauda Container Platform
 environment.
 The exact registry, namespace, and package command are distribution-specific and
 are not defined by the Valkey Operator repository.
 
+Version 2.0.0 appears in OperatorHub under the previous name, **Alauda Cache
+Service E2**.
+
 ## Prerequisites
 
-- Alauda Container Platform v4.2, v4.3, v4.4, or v4.5. Alauda Cache Service E2
+- Alauda Container Platform v4.2, v4.3, v4.4, or v4.5. Alauda Data Services Cache E2
   version 2.0.0 is not supported on v4.1 or earlier;
 - a supported Kubernetes cluster and a `kubectl` context allowed to install the
   chart's cluster-scoped custom resource definitions (CRDs), admission webhooks,
   and role-based access control resources;
-- access to the Alauda Cache Service E2 version 2.0.0 images;
+- access to the Alauda Data Services Cache E2 version 2.0.0 images;
 - a default `StorageClass`, or an explicit class for persistent instances;
 - cert-manager for the default webhook-certificate installation path; an
   `Issuer` or `ClusterIssuer` is also required when instance TLS is enabled;
@@ -56,8 +59,8 @@ persistent instance specifies a valid class.
 
 ## Install the product
 
-Use the CLI package installation workflow supplied with the Alauda Cache
-Service E2 version 2.0.0 release. Record the chosen package version, image
+Use the CLI package installation workflow supplied with the Alauda Data Services
+Cache E2 version 2.0.0 release. Record the chosen package version, image
 registry, target namespace, scope, and approval strategy. Do not substitute commands, channels,
 or component names copied from the Redis product; the two products have
 different APIs and capability sets.
